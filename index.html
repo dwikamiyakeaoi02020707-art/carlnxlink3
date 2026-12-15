@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CarlNX (Project Ganton) â€” Official Links</title>
+  <meta name="description" content="Official link hub for CarlNX (Project Ganton) â€” Unofficial native ARM64 port of GTA: San Andreas (PC v1.0) for Nintendo Switch Homebrew." />
+
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            obsidian: '#0b0f0d',
+            surface: '#111815',
+            grove: {
+              300: '#86efac',
+              400: '#4ade80',
+              500: '#22c55e',
+              600: '#16a34a',
+            },
+            sunset: {
+              400: '#fbbf24',
+              500: '#f59e0b',
+            }
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-obsidian text-zinc-100 font-sans antialiased min-h-screen relative overflow-x-hidden selection:bg-grove-500/30 selection:text-grove-300">
+
+  <!-- Ambient Grove Street Radial Background Glows -->
+  <div class="pointer-events-none fixed inset-0 overflow-hidden z-0" aria-hidden="true">
+    <div class="absolute -top-32 left-1/2 -translate-x-1/2 w-[540px] h-[360px] rounded-full bg-grove-500/15 blur-[120px]"></div>
+    <div class="absolute top-1/2 -right-28 w-[320px] h-[320px] rounded-full bg-grove-600/10 blur-[110px]"></div>
+    <div class="absolute -bottom-28 -left-24 w-[320px] h-[320px] rounded-full bg-sunset-500/10 blur-[110px]"></div>
+  </div>
+
+  <!-- Main Centered Container (max-width 560px) -->
+  <main class="relative z-10 w-full max-w-[560px] mx-auto px-4 sm:px-5 pt-5 pb-12 flex flex-col min-h-screen">
+
+    <!-- Top Utility Bar: Copy Page Link & Bug-Free ID/EN Switcher -->
+    <header class="flex items-center justify-between gap-2 mb-7">
+      <button
+        id="copyPageBtn"
+        type="button"
+        data-i18n-title="copyPageTitle"
+        title="Salin link halaman ini"
+        aria-label="Salin link halaman ini"
+        class="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-white/[0.04] hover:bg-white/[0.09] border border-white/10 text-xs font-medium text-zinc-300 hover:text-white transition-all duration-200 active:scale-95"
+      >
+        <svg class="w-3.5 h-3.5 text-grove-400 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
+          <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+        </svg>
+        <span data-i18n="copyPageBtn">Salin Link Halaman</span>
+      </button>
+
+      <!-- Language Toggle (ID / EN) -->
+      <div class="inline-flex items-center p-1 rounded-full bg-white/[0.04] border border-white/10" role="group" aria-label="Language switcher">
+        <button
+          id="langIdBtn"
+          type="button"
+          class="px-3.5 py-1 rounded-full text-xs font-semibold transition-all duration-200 bg-grove-500 text-obsidian shadow-sm"
+        >
+          ID
+        </button>
+        <button
+          id="langEnBtn"
+          type="button"
+          class="px-3.5 py-1 rounded-full text-xs font-semibold transition-all duration-200 text-zinc-400 hover:text-white"
+        >
+          EN
+        </button>
+      </div>
+    </header>
+
+    <!-- 1. Header / Profile Section -->
+    <section class="flex flex-col items-center text-center mb-8">
+      <!-- Stylized Grove Street Monogram ("CNX") -->
+      <div class="relative mb-4 group">
+        <div class="absolute -inset-1 rounded-3xl bg-gradient-to-tr from-grove-500/50 via-grove-400/20 to-grove-600/40 blur-md opacity-75 group-hover:opacity-100 transition duration-500"></div>
+        <div class="relative w-20 h-20 rounded-2xl bg-surface border border-grove-400/30 flex flex-col items-center justify-center shadow-2xl">
+          <span class="text-xl font-extrabold tracking-tight text-white leading-none">
+            C<span class="text-grove-400">NX</span>
+          </span>
+          <span class="mt-1 h-1 w-8 rounded-full bg-gradient-to-r from-grove-400 to-grove-600"></span>
+        </div>
+      </div>
+
+      <!-- Title -->
+      <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-white leading-none mb-2.5">
+        Carl<span class="text-grove-400">NX</span>
+      </h1>
+
+      <!-- Sub-badge -->
+      <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-grove-500/10 border border-grove-500/25 text-xs font-semibold tracking-wide text-grove-400 mb-3.5">
+        <span class="relative flex h-2 w-2">
+          <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-grove-400 opacity-75"></span>
+          <span class="relative inline-flex rounded-full h-2 w-2 bg-grove-500"></span>
+        </span>
+        <span>Project Ganton &bull; v0.4.0 BETA</span>
+      </div>
+
+      <!-- Tagline -->
+      <p class="text-sm text-zinc-300 leading-relaxed max-w-md mb-4">
+        <span data-i18n="tagline">Port native ARM64 GTA: San Andreas (PC v1.0) untuk Nintendo Switch CFW</span>
+      </p>
+
+      <!-- 3 Feature Pill Badges -->
+      <div class="flex flex-wrap items-center justify-center gap-2">
+        <span class="px-3 py-1 rounded-full bg-white/[0.04] border border-white/10 text-xs font-medium text-grove-300">
+          <span data-i18n="badgeFps">58â€“60 FPS Handheld</span>
+        </span>
+        <span class="px-3 py-1 rounded-full bg-white/[0.04] border border-white/10 text-xs font-medium text-zinc-200">
+          <span data-i18n="badgeFree">100% Gratis</span>
+        </span>
+        <span class="px-3 py-1 rounded-full bg-white/[0.04] border border-white/10 text-xs font-medium text-sunset-400">
+          <span data-i18n="badgeByoa">Strictly BYOA</span>
+        </span>
+      </div>
+    </section>
+
+    <!-- 2. Main Links Section -->
+    <section class="flex flex-col gap-3.5 mb-7" aria-label="Official Links">
+
+      <!-- Card 1: GitHub -->
+      <div class="group relative flex items-center rounded-2xl bg-white/[0.03] hover:bg-white/[0.06] backdrop-blur-md border border-white/10 hover:border-grove-400/45 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_10px_30px_-10px_rgba(34,197,94,0.3)]">
+        <a
+          id="linkGithub"
+          href="#"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="flex-1 flex items-center gap-4 p-4 min-w-0"
+        >
+          <div class="flex-shrink-0 w-11 h-11 rounded-xl bg-white/[0.07] border border-white/10 flex items-center justify-center text-white group-hover:scale-105 transition-transform duration-200">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
+            </svg>
+          </div>
+          <div class="flex-1 min-w-0 text-left">
+            <h2 class="text-sm sm:text-[15px] font-semibold text-white group-hover:text-grove-400 transition-colors">
+              <span data-i18n="githubTitle">GitHub Repository</span>
+            </h2>
+            <p class="text-xs text-zinc-400 truncate mt-0.5">
+              <span data-i18n="githubDesc">Source code, rilis, changelog &amp; laporan bug</span>
+            </p>
+          </div>
+        </a>
+        <button
+          type="button"
+          data-copy-key="github"
+          data-i18n-title="copyGithubTitle"
+          title="Salin link GitHub"
+          aria-label="Salin link GitHub"
+          class="copy-url-btn mr-3 p-2.5 rounded-xl text-zinc-400 hover:text-grove-400 hover:bg-white/[0.06] transition-all active:scale-90 flex-shrink-0"
+        >
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Card 2: Discord -->
+      <div class="group relative flex items-center rounded-2xl bg-white/[0.03] hover:bg-white/[0.06] backdrop-blur-md border border-white/10 hover:border-indigo-400/50 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_10px_30px_-10px_rgba(99,102,241,0.3)]">
+        <a
+          id="linkDiscord"
+          href="#"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="flex-1 flex items-center gap-4 p-4 min-w-0"
+        >
+          <div class="flex-shrink-0 w-11 h-11 rounded-xl bg-indigo-500/15 border border-indigo-400/25 flex items-center justify-center text-indigo-400 group-hover:scale-105 transition-transform duration-200">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/>
+            </svg>
+          </div>
+          <div class="flex-1 min-w-0 text-left">
+            <h2 class="text-sm sm:text-[15px] font-semibold text-white group-hover:text-indigo-300 transition-colors">
+              <span data-i18n="discordTitle">Discord Community</span>
+            </h2>
+            <p class="text-xs text-zinc-400 truncate mt-0.5">
+              <span data-i18n="discordDesc">Update dev, akses Closed Beta &amp; bantu fix bug bareng</span>
+            </p>
+          </div>
+        </a>
+        <button
+          type="button"
+          data-copy-key="discord"
+          data-i18n-title="copyDiscordTitle"
+          title="Salin link Discord"
+          aria-label="Salin link Discord"
+          class="copy-url-btn mr-3 p-2.5 rounded-xl text-zinc-400 hover:text-indigo-300 hover:bg-white/[0.06] transition-all active:scale-90 flex-shrink-0"
+        >
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Card 3: Grouped WhatsApp Section (Channel + Group) -->
+      <div class="rounded-2xl bg-white/[0.03] backdrop-blur-md border border-white/10 hover:border-grove-400/40 transition-all duration-200 p-3 flex flex-col gap-2.5">
+        <!-- WhatsApp Channel Row -->
+        <div class="group flex items-center rounded-xl bg-grove-500/[0.08] hover:bg-grove-500/[0.14] border border-grove-400/20 transition-all duration-200">
+          <a
+            id="linkWaChannel"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="flex-1 flex items-center gap-3.5 p-3 min-w-0"
+          >
+            <div class="flex-shrink-0 w-10 h-10 rounded-xl bg-grove-500/15 border border-grove-400/25 flex items-center justify-center text-grove-400 group-hover:scale-105 transition-transform duration-200">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 11l18-5v12L3 14v-3z"></path>
+                <path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"></path>
+              </svg>
+            </div>
+            <div class="flex-1 min-w-0 text-left">
+              <h2 class="text-sm font-semibold text-grove-300 group-hover:text-white transition-colors">
+                <span data-i18n="waChannelTitle">Channel WhatsApp</span>
+              </h2>
+              <p class="text-xs text-zinc-400 truncate mt-0.5">
+                <span data-i18n="waChannelDesc">Pengumuman resmi, demo gameplay &amp; changelog</span>
+              </p>
+            </div>
+          </a>
+          <button
+            type="button"
+            data-copy-key="waChannel"
+            data-i18n-title="copyWaChannelTitle"
+            title="Salin link Channel WhatsApp"
+            aria-label="Salin link Channel WhatsApp"
+            class="copy-url-btn mr-2 p-2.5 rounded-xl text-grove-300/75 hover:text-grove-300 hover:bg-white/[0.07] transition-all active:scale-90 flex-shrink-0"
+          >
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+            </svg>
+          </button>
+        </div>
+
+        <!-- WhatsApp Community Group Row -->
+        <div class="group flex items-center rounded-xl bg-white/[0.03] hover:bg-white/[0.07] border border-white/10 transition-all duration-200">
+          <a
+            id="linkWaGroup"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="flex-1 flex items-center gap-3.5 p-3 min-w-0"
+          >
+            <div class="flex-shrink-0 w-10 h-10 rounded-xl bg-grove-500/10 border border-grove-400/20 flex items-center justify-center text-grove-400 group-hover:scale-105 transition-transform duration-200">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                <circle cx="9" cy="7" r="4"></circle>
+                <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+              </svg>
+            </div>
+            <div class="flex-1 min-w-0 text-left">
+              <h2 class="text-sm font-semibold text-zinc-100 group-hover:text-grove-300 transition-colors">
+                <span data-i18n="waGroupTitle">Grup WhatsApp</span>
+              </h2>
+              <p class="text-xs text-zinc-400 truncate mt-0.5">
+                <span data-i18n="waGroupDesc">Diskusi komunitas, troubleshooting &amp; obrolan beta</span>
+              </p>
+            </div>
+          </a>
+          <button
+            type="button"
+            data-copy-key="waGroup"
+            data-i18n-title="copyWaGroupTitle"
+            title="Salin link Grup WhatsApp"
+            aria-label="Salin link Grup WhatsApp"
+            class="copy-url-btn mr-2 p-2.5 rounded-xl text-zinc-400 hover:text-grove-400 hover:bg-white/[0.07] transition-all active:scale-90 flex-shrink-0"
+          >
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Card 4: Donate -->
+      <div class="group relative flex items-center rounded-2xl bg-gradient-to-r from-sunset-500/[0.12] via-grove-500/[0.05] to-white/[0.03] hover:from-sunset-500/[0.18] backdrop-blur-md border border-sunset-500/35 hover:border-sunset-400/60 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_10px_30px_-10px_rgba(245,158,11,0.3)]">
+        <a
+          id="linkDonate"
+          href="#"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="flex-1 flex items-center gap-4 p-4 min-w-0"
+        >
+          <div class="flex-shrink-0 w-11 h-11 rounded-xl bg-sunset-500/15 border border-sunset-400/30 flex items-center justify-center text-sunset-400 group-hover:scale-105 transition-transform duration-200">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M17 8h1a4 4 0 1 1 0 8h-1"></path>
+              <path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"></path>
+              <line x1="6" y1="2" x2="6" y2="4"></line>
+              <line x1="10" y1="2" x2="10" y2="4"></line>
+              <line x1="14" y1="2" x2="14" y2="4"></line>
+            </svg>
+          </div>
+          <div class="flex-1 min-w-0 text-left">
+            <h2 class="text-sm sm:text-[15px] font-semibold text-white group-hover:text-sunset-400 transition-colors">
+              <span data-i18n="donateTitle">Dukung Pengembangan (Donasi)</span>
+            </h2>
+            <p class="text-xs text-zinc-400 truncate mt-0.5">
+              <span data-i18n="donateDesc">Dukungan sukarela untuk tes hardware &amp; ngopi dev</span>
+            </p>
+          </div>
+        </a>
+        <button
+          type="button"
+          data-copy-key="donate"
+          data-i18n-title="copyDonateTitle"
+          title="Salin link Donasi"
+          aria-label="Salin link Donasi"
+          class="copy-url-btn mr-3 p-2.5 rounded-xl text-sunset-400/75 hover:text-sunset-400 hover:bg-white/[0.06] transition-all active:scale-90 flex-shrink-0"
+        >
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+          </svg>
+        </button>
+      </div>
+
+    </section>
+
+    <!-- 3. BYOA Notice Box -->
+    <section class="mb-7 rounded-2xl bg-grove-500/[0.06] border border-grove-500/20 px-4 py-3.5 flex items-start gap-3" aria-label="BYOA Notice">
+      <svg class="w-5 h-5 text-grove-400 flex-shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="10"></circle>
+        <line x1="12" y1="16" x2="12" y2="12"></line>
+        <line x1="12" y1="8" x2="12.01" y2="8"></line>
+      </svg>
+      <p class="text-xs leading-relaxed text-zinc-300">
+        <span data-i18n="byoaNotice">Proyek homebrew 100% gratis &amp; non-komersial. Strictly BYOA (wajib pakai file game PC v1.0 sendiri) â€” tidak membagikan file game atau ROM berhak cipta.</span>
+      </p>
+    </section>
+
+    <!-- 4. Credits Section -->
+    <section class="mb-8 rounded-2xl bg-white/[0.03] backdrop-blur-md border border-white/10 p-4 sm:p-5" aria-label="Credits">
+      <div class="flex items-center gap-2 mb-3.5 pb-2.5 border-b border-white/10">
+        <span class="text-base" aria-hidden="true">ðŸ™</span>
+        <h2 class="text-sm font-bold tracking-wide text-white">
+          <span data-i18n="creditsHeading">Credits</span>
+        </h2>
+      </div>
+      <ul class="space-y-2.5 text-xs leading-relaxed text-zinc-400">
+        <li class="flex items-start gap-2.5">
+          <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-grove-400 flex-shrink-0"></span>
+          <span>
+            <strong class="text-zinc-200 font-semibold">Almamu/sa_modern</strong> &mdash;
+            <span data-i18n="creditSaModern">Codebase C++ modern GTA: San Andreas PC v1.0</span>
+          </span>
+        </li>
+        <li class="flex items-start gap-2.5">
+          <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-grove-400 flex-shrink-0"></span>
+          <span>
+            <strong class="text-zinc-200 font-semibold">devkitPro / libnx</strong> &mdash;
+            <span data-i18n="creditLibnx">Toolchain homebrew Nintendo Switch</span>
+          </span>
+        </li>
+        <li class="flex items-start gap-2.5">
+          <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-grove-400 flex-shrink-0"></span>
+          <span>
+            <strong class="text-zinc-200 font-semibold">OpenAL Soft</strong> &mdash;
+            <span data-i18n="creditOpenAl">Backend pemutar audio</span>
+          </span>
+        </li>
+        <li class="flex items-start gap-2.5">
+          <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-grove-400 flex-shrink-0"></span>
+          <span>
+            <strong class="text-zinc-200 font-semibold">Kenney</strong> &mdash;
+            <span data-i18n="creditKenney">Ikon prompt tombol Nintendo Switch (CC0)</span>
+          </span>
+        </li>
+        <li class="flex items-start gap-2.5">
+          <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-grove-400 flex-shrink-0"></span>
+          <span>
+            <strong class="text-zinc-200 font-semibold">dr_mp3 (mackron)</strong> &mdash;
+            <span data-i18n="creditDrMp3">Decoder MP3 single-header untuk User Tracks</span>
+          </span>
+        </li>
+        <li class="flex items-start gap-2.5">
+          <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-sunset-400 flex-shrink-0"></span>
+          <span>
+            <strong class="text-zinc-200 font-semibold">Kishishako Magi / Holymagi (MoeDev / Ganton Project)</strong> &mdash;
+            <span data-i18n="creditHolymagi">Lead dev, port Switch &amp; maintenance</span>
+          </span>
+        </li>
+        <li class="flex items-start gap-2.5">
+          <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-sunset-400 flex-shrink-0"></span>
+          <span>
+            <strong class="text-zinc-200 font-semibold">FuraHan (NS3DX+)</strong> &mdash;
+            <span data-i18n="creditFurahan">Kontributor (GInput, dukungan eksperimental native ModLoader &amp; CLEO)</span>
+          </span>
+        </li>
+      </ul>
+    </section>
+
+    <!-- 5. Footer -->
+    <footer class="mt-auto pt-5 border-t border-white/10 text-center text-xs text-zinc-500 leading-relaxed">
+      <p>
+        <span data-i18n="footerText">Project Ganton / CarlNX &bull; Port Homebrew Nintendo Switch Tidak Resmi (tidak berafiliasi dengan Rockstar Games atau Nintendo)</span>
+      </p>
+    </footer>
+
+  </main>
+
+  <!-- 6. Floating Toast Notification -->
+  <div
+    id="toast"
+    role="status"
+    aria-live="polite"
+    class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-full bg-surface/95 border border-grove-500/40 text-xs font-semibold text-grove-300 shadow-2xl flex items-center gap-2 opacity-0 pointer-events-none translate-y-2 transition-all duration-300 whitespace-nowrap"
+  >
+    <svg class="w-4 h-4 text-grove-400 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <polyline points="20 6 9 17 4 12"></polyline>
+    </svg>
+    <span id="toastText">Link berhasil disalin!</span>
+  </div>
+
+  <!-- Application Script -->
+  <script>
+    /**
+     * =========================================================================
+     * CENTRALIZED LINK CONFIGURATION
+     * Edit URLs here to update all links & quick-copy buttons automatically.
+     * =========================================================================
+     */
+    const CONFIG = {
+      github: "https://github.com/Holymagi/CarlNX",
+      discord: "https://discord.gg/zmZqHVWUhZ",
+      waChannel: "https://whatsapp.com/channel/0029VbEK9YIJJhzdSMyR4B3L",
+      waGroup: "https://chat.whatsapp.com/LQ6Cns1es4vDcpIZIrSj9H",
+      donate: "https://ko-fi.com/projectganton"
+    };
+
+    /**
+     * =========================================================================
+     * COMPLETE BILINGUAL DICTIONARY (ID / EN)
+     * Every visible string & button tooltip has an exact matching key in both.
+     * =========================================================================
+     */
+    const I18N = {
+      id: {
+        copyPageBtn: "Salin Link Halaman",
+        copyPageTitle: "Salin link halaman ini",
+        tagline: "Port native ARM64 GTA: San Andreas (PC v1.0) untuk Nintendo Switch CFW",
+        badgeFps: "58â€“60 FPS Handheld",
+        badgeFree: "100% Gratis",
+        badgeByoa: "Strictly BYOA",
+
+        githubTitle: "GitHub Repository",
+        githubDesc: "Source code, rilis, changelog & laporan bug",
+        copyGithubTitle: "Salin link GitHub",
+
+        discordTitle: "Discord Community",
+        discordDesc: "Update dev, akses Closed Beta & bantu fix bug bareng",
+        copyDiscordTitle: "Salin link Discord",
+
+        waChannelTitle: "Channel WhatsApp",
+        waChannelDesc: "Pengumuman resmi, demo gameplay & changelog",
+        copyWaChannelTitle: "Salin link Channel WhatsApp",
+
+        waGroupTitle: "Grup WhatsApp",
+        waGroupDesc: "Diskusi komunitas, troubleshooting & obrolan beta",
+        copyWaGroupTitle: "Salin link Grup WhatsApp",
+
+        donateTitle: "Dukung Pengembangan (Donasi)",
+        donateDesc: "Dukungan sukarela untuk tes hardware & ngopi dev",
+        copyDonateTitle: "Salin link Donasi",
+
+        byoaNotice: "Proyek homebrew 100% gratis & non-komersial. Strictly BYOA (wajib pakai file game PC v1.0 sendiri) â€” tidak membagikan file game atau ROM berhak cipta.",
+
+        creditsHeading: "Credits",
+        creditSaModern: "Codebase C++ modern GTA: San Andreas PC v1.0",
+        creditLibnx: "Toolchain homebrew Nintendo Switch",
+        creditOpenAl: "Backend pemutar audio",
+        creditKenney: "Ikon prompt tombol Nintendo Switch (CC0)",
+        creditDrMp3: "Decoder MP3 single-header untuk User Tracks",
+        creditHolymagi: "Lead dev, port Switch & maintenance",
+        creditFurahan: "Kontributor (GInput, dukungan eksperimental native ModLoader & CLEO)",
+
+        footerText: "Project Ganton / CarlNX â€¢ Port Homebrew Nintendo Switch Tidak Resmi (tidak berafiliasi dengan Rockstar Games atau Nintendo)",
+        toastCopied: "Link berhasil disalin!"
+      },
+      en: {
+        copyPageBtn: "Copy Page Link",
+        copyPageTitle: "Copy this page link",
+        tagline: "Native ARM64 port of GTA: San Andreas (PC v1.0) for Nintendo Switch Homebrew",
+        badgeFps: "58â€“60 FPS Handheld",
+        badgeFree: "100% Free",
+        badgeByoa: "Strictly BYOA",
+
+        githubTitle: "GitHub Repository",
+        githubDesc: "Source code, releases, changelog & issue tracker",
+        copyGithubTitle: "Copy GitHub URL",
+
+        discordTitle: "Discord Community",
+        discordDesc: "Dev updates, Closed Beta access & bug-fix collaboration",
+        copyDiscordTitle: "Copy Discord URL",
+
+        waChannelTitle: "WhatsApp Channel",
+        waChannelDesc: "Official announcements, gameplay demos & changelogs",
+        copyWaChannelTitle: "Copy WhatsApp Channel URL",
+
+        waGroupTitle: "WhatsApp Group",
+        waGroupDesc: "Community chat, troubleshooting & beta discussions",
+        copyWaGroupTitle: "Copy WhatsApp Group URL",
+
+        donateTitle: "Support Development (Donate)",
+        donateDesc: "Optional tip to support hardware testing & coffee",
+        copyDonateTitle: "Copy Donate URL",
+
+        byoaNotice: "100% free & non-commercial homebrew project. Strictly BYOA (Bring Your Own Assets) â€” no copyrighted game files or ROMs are distributed.",
+
+        creditsHeading: "Credits",
+        creditSaModern: "Modernized C++ GTA: San Andreas PC v1.0 codebase",
+        creditLibnx: "Nintendo Switch homebrew toolchain",
+        creditOpenAl: "Audio playback backend",
+        creditKenney: "Nintendo Switch input prompt icons (CC0)",
+        creditDrMp3: "Single-header MP3 decoder for User Tracks",
+        creditHolymagi: "Lead dev, Switch port & maintenance",
+        creditFurahan: "Contributor (GInput, experimental native ModLoader & CLEO support)",
+
+        footerText: "Project Ganton / CarlNX â€¢ Unofficial Nintendo Switch Homebrew Port (not affiliated with Rockstar Games or Nintendo)",
+        toastCopied: "Link copied to clipboard!"
+      }
+    };
+
+    // Active language state (default: 'id')
+    let currentLang = "id";
+    let toastTimer = null;
+
+    /**
+     * Bind all anchor href attributes from CONFIG
+     */
+    function bindConfigLinks() {
+      const mapping = {
+        linkGithub: CONFIG.github,
+        linkDiscord: CONFIG.discord,
+        linkWaChannel: CONFIG.waChannel,
+        linkWaGroup: CONFIG.waGroup,
+        linkDonate: CONFIG.donate
+      };
+
+      Object.keys(mapping).forEach(function (id) {
+        const el = document.getElementById(id);
+        if (el) {
+          el.setAttribute("href", mapping[id]);
+        }
+      });
+    }
+
+    /**
+     * Apply language to every [data-i18n] and [data-i18n-title] element cleanly
+     */
+    function applyLanguage(lang) {
+      if (!I18N[lang]) {
+        lang = "id";
+      }
+      currentLang = lang;
+      const dict = I18N[lang];
+
+      // Update HTML lang attribute
+      document.documentElement.lang = lang;
+
+      // Update text content of dedicated <span> nodes only
+      document.querySelectorAll("[data-i18n]").forEach(function (el) {
+        const key = el.getAttribute("data-i18n");
+        if (Object.prototype.hasOwnProperty.call(dict, key)) {
+          el.textContent = dict[key];
+        }
+      });
+
+      // Update title and aria-label attributes for copy buttons
+      document.querySelectorAll("[data-i18n-title]").forEach(function (el) {
+        const key = el.getAttribute("data-i18n-title");
+        if (Object.prototype.hasOwnProperty.call(dict, key)) {
+          el.setAttribute("title", dict[key]);
+          el.setAttribute("aria-label", dict[key]);
+        }
+      });
+
+      // Update language pill button highlight
+      const idBtn = document.getElementById("langIdBtn");
+      const enBtn = document.getElementById("langEnBtn");
+      const activeClasses = ["bg-grove-500", "text-obsidian", "shadow-sm"];
+      const inactiveClasses = ["text-zinc-400", "hover:text-white"];
+
+      if (idBtn && enBtn) {
+        if (lang === "id") {
+          idBtn.classList.add.apply(idBtn.classList, activeClasses);
+          idBtn.classList.remove.apply(idBtn.classList, inactiveClasses);
+          enBtn.classList.remove.apply(enBtn.classList, activeClasses);
+          enBtn.classList.add.apply(enBtn.classList, inactiveClasses);
+        } else {
+          enBtn.classList.add.apply(enBtn.classList, activeClasses);
+          enBtn.classList.remove.apply(enBtn.classList, inactiveClasses);
+          idBtn.classList.remove.apply(idBtn.classList, activeClasses);
+          idBtn.classList.add.apply(idBtn.classList, inactiveClasses);
+        }
+      }
+
+      // Safely persist language choice
+      try {
+        localStorage.setItem("carlnx_lang", lang);
+      } catch (e) {
+        // Ignore storage errors in sandboxed iframes
+      }
+    }
+
+    /**
+     * Show floating toast notification in the active language
+     */
+    function showToast(message) {
+      const toast = document.getElementById("toast");
+      const toastText = document.getElementById("toastText");
+      if (!toast || !toastText) return;
+
+      toastText.textContent = message;
+      toast.classList.remove("opacity-0", "translate-y-2", "pointer-events-none");
+      toast.classList.add("opacity-100", "translate-y-0");
+
+      if (toastTimer) {
+        clearTimeout(toastTimer);
+      }
+      toastTimer = setTimeout(function () {
+        toast.classList.remove("opacity-100", "translate-y-0");
+        toast.classList.add("opacity-0", "translate-y-2", "pointer-events-none");
+      }, 2200);
+    }
+
+    /**
+     * Copy text to clipboard using execCommand fallback for iframe reliability
+     */
+    function copyTextToClipboard(text) {
+      try {
+        const tempInput = document.createElement("textarea");
+        tempInput.value = text;
+        tempInput.setAttribute("readonly", "");
+        tempInput.style.position = "fixed";
+        tempInput.style.top = "-9999px";
+        tempInput.style.left = "-9999px";
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        tempInput.setSelectionRange(0, tempInput.value.length);
+        document.execCommand("copy");
+        document.body.removeChild(tempInput);
+        showToast(I18N[currentLang].toastCopied);
+      } catch (err) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function () {
+            showToast(I18N[currentLang].toastCopied);
+          }).catch(function () {});
+        }
+      }
+    }
+
+    /**
+     * Initialize page on DOMContentLoaded
+     */
+    document.addEventListener("DOMContentLoaded", function () {
+      bindConfigLinks();
+
+      // Restore saved language if available
+      let initialLang = "id";
+      try {
+        const saved = localStorage.getItem("carlnx_lang");
+        if (saved === "en" || saved === "id") {
+          initialLang = saved;
+        }
+      } catch (e) {
+        // Ignore storage errors in sandboxed iframes
+      }
+      applyLanguage(initialLang);
+
+      // Language switcher button events
+      const langIdBtn = document.getElementById("langIdBtn");
+      const langEnBtn = document.getElementById("langEnBtn");
+      if (langIdBtn) {
+        langIdBtn.addEventListener("click", function () {
+          applyLanguage("id");
+        });
+      }
+      if (langEnBtn) {
+        langEnBtn.addEventListener("click", function () {
+          applyLanguage("en");
+        });
+      }
+
+      // Copy current page URL button
+      const copyPageBtn = document.getElementById("copyPageBtn");
+      if (copyPageBtn) {
+        copyPageBtn.addEventListener("click", function () {
+          copyTextToClipboard(window.location.href);
+        });
+      }
+
+      // Quick-copy buttons on each link card
+      document.querySelectorAll(".copy-url-btn").forEach(function (btn) {
+        btn.addEventListener("click", function (event) {
+          event.preventDefault();
+          event.stopPropagation();
+          const key = btn.getAttribute("data-copy-key");
+          if (key && CONFIG[key]) {
+            copyTextToClipboard(CONFIG[key]);
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>
